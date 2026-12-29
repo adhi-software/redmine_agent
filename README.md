@@ -20,14 +20,14 @@ The AI Agent plugin for Redmine adds a chat assistant that interacts with your R
 
 | **Redmine** | **Redmine Agent** |
 |-------------|-------------------|
-| 7.0.x | 1.0, 1.0.1, 1.0.2 |
+| 7.0.x | 1.0, 1.0.1, 1.0.2, 1.0.3 |
 
-## Release Notes for v1.0.2
+## Release Notes for v1.0.3
 
-- **Features**
+- **Bug fixes**
   ```text
-    - Added AI agent
-    - Added attachement in AI chat
+  - Fixed agent tabs overlapping the page header.
+  - Fixed empty attachment box shown below the AI chat.
   ```
 
 ## Customization

@@ -723,6 +723,11 @@ html:has(.agent-config-error) #main.sidebar {
   font-size: 12px;
 }
 
+/* display:flex above would override the hidden attribute. */
+#agent-chat-attachment-preview[hidden] {
+  display: none;
+}
+
 .agent-chat-attachment-chip {
   display: inline-flex;
   align-items: center;
@@ -1069,6 +1074,52 @@ html:has(.agent-config-error) #main.sidebar {
 #main-menu li.agent-row.highlighted .agent-row-actions,
 #main-menu li.agent-row.agent-run-active .agent-row-actions {
   display: flex;
+}
+
+/* Default theme: the tabs must fit #header's one-row strip; sidebar-white moves #main-menu out of #header. */
+#header > #main-menu:has(> #agent-menu-actions) {
+  padding-inline-end: 120px;
+}
+
+#header > #main-menu:has(> #agent-menu-actions) > ul {
+  overflow: hidden;
+}
+
+#header > #main-menu:has(> #agent-menu-actions) > .tabs-buttons {
+  inset-inline-end: 106px;
+}
+
+#header > #main-menu > #agent-menu-actions {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 20px;
+  display: flex;
+  align-items: center;
+  padding: 0;
+}
+
+/* Row actions overlay the tab's end, so hovering never resizes or shifts the tabs. */
+#header > #main-menu li.agent-row {
+  display: flex;
+  position: relative;
+}
+
+#header > #main-menu li.agent-row .agent-row-actions {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 8px;
+  padding-inline: 4px;
+  background-color: var(--oc-indigo-0);
+}
+
+#header > #main-menu li.agent-row:hover > a:not(.selected),
+#header > #main-menu li.agent-row:hover .agent-row-actions {
+  background-color: var(--oc-indigo-1);
+}
+
+#header > #main-menu li.agent-row:has(> a.selected) .agent-row-actions {
+  background-color: var(--oc-white);
+  box-shadow: inset 0 -2px 0 var(--color-current-marker);
 }
 
 .agent-row-actions button {
